@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Eligibility Checker (Estimate Only)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --eligible-text: #15803d;
+      --eligible-bg: #f0fdf4;
+      --eligible-border: #bbf7d0;
+      --warn-text: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --error-text: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --info-text: #1e40af;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 32px 20px 48px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px;
+      }
+    }
+
+    .header {
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .notice svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notice-info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+
+    .notice-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .notice-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label,
+    .field legend {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      padding: 0;
+    }
+
+    .required-mark {
+      color: var(--error-text);
+      margin-left: 2px;
+    }
+
+    .optional-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      height: 46px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input.has-prefix {
+      padding-left: 40px;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: #dc2626;
+      background-color: var(--error-bg);
+    }
+
+    input[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+
+    /* Hide number spinners for cleaner mobile/desktop appearance */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .helper {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      display: none;
+      align-items: flex-start;
+      gap: 5px;
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--error-text);
+    }
+
+    .error-msg.visible {
+      display: flex;
+    }
+
+    fieldset.job-fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .seg-option {
+      position: relative;
+    }
+
+    .seg-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .seg-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .seg-option input[type="radio"]:checked + .seg-label {
+      border-color: var(--primary);
+      background: var(--info-bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .seg-option input[type="radio"]:focus-visible + .seg-label {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+    }
+
+    .segmented.invalid .seg-label {
+      border-color: #dc2626;
+      background: var(--error-bg);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 6px 0;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Accordion */
+    .accordion {
+      margin-top: 18px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-trigger:hover {
+      background: #f8fafc;
+    }
+
+    .accordion-trigger svg {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    .accordion-panel ul {
+      margin: 12px 0;
+      padding-left: 18px;
+    }
+
+    .accordion-panel li {
+      margin-bottom: 4px;
+    }
+
+    /* Result screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      margin-bottom: 18px;
+    }
+
+    .status-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .status-banner h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .status-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .status-eligible {
+      background: var(--eligible-bg);
+      border-color: var(--eligible-border);
+      color: var(--eligible-text);
+    }
+
+    .status-provisional,
+    .status-over {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .status-ineligible {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 340px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      padding: 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-box {
+      padding: 16px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+
+    .section-box h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-tips {
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+    }
+
+    .bar-track {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .bar-current {
+      background: #64748b;
+    }
+
+    .bar-new {
+      background: var(--primary);
+    }
+
+    .bar-new.over {
+      background: #dc2626;
+    }
+
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .bar-summary {
+      font-size: 13px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .bar-summary.over-text {
+      color: var(--error-text);
+      font-weight: 600;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .check-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .tips-list li {
+      margin-bottom: 8px;
+    }
+
+    .tips-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- SCREEN 1: INPUT FORM -->
+    <section id="form-screen" class="card" aria-labelledby="app-title">
+      <header class="header">
+        <h1 id="app-title">Loan Eligibility Checker</h1>
+        <p>Check your estimated eligibility in under a minute using sample rules.</p>
+        <div class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          No name, phone, PAN, or Aadhaar asked
+        </div>
+      </header>
+
+      <div class="notice notice-info" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>
+          <strong>Estimate only — not a loan approval.</strong> All checks use sample dummy rules (14% p.a. interest rate), not real company policies. Everything stays in your browser.
+        </span>
+      </div>
+
+      <div id="error-summary" class="notice notice-error hidden" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="error-summary-text">Please fix the highlighted fields before checking.</span>
+      </div>
+
+      <form id="eligibility-form" novalidate>
+        <!-- Age -->
+        <div class="field">
+          <label for="age">Age (years)<span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="age" name="age" type="number" inputmode="numeric" placeholder="e.g., 28" aria-describedby="age-helper age-error" />
+          <p id="age-helper" class="helper">Sample rule: 21 to 60 years (input allowed: 18 to 80)</p>
+          <p id="age-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Monthly Income -->
+        <div class="field">
+          <label for="income">Monthly Income (Rs)<span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">Rs</span>
+            <input id="income" name="income" class="has-prefix" type="number" inputmode="decimal" placeholder="e.g., 45000" aria-describedby="income-helper income-error" />
+          </div>
+          <p id="income-helper" class="helper">Net monthly take-home income (sample minimum: Rs 20,000)</p>
+          <p id="income-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Job Type -->
+        <div class="field">
+          <fieldset class="job-fieldset" aria-describedby="jobType-helper jobType-error">
+            <legend>Job Type<span class="required-mark" aria-hidden="true">*</span></legend>
+            <div id="jobType-group" class="segmented">
+              <div class="seg-option">
+                <input id="job-salaried" type="radio" name="jobType" value="Salaried" />
+                <label class="seg-label" for="job-salaried">Salaried</label>
+              </div>
+              <div class="seg-option">
+                <input id="job-self" type="radio" name="jobType" value="Self-Employed" />
+                <label class="seg-label" for="job-self">Self-Employed</label>
+              </div>
+            </div>
+          </fieldset>
+          <p id="jobType-helper" class="helper">Both job types use the same sample rules in this demo.</p>
+          <p id="jobType-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Current EMIs -->
+        <div class="field">
+          <label for="currentEmis">Current Monthly EMIs (Rs)<span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">Rs</span>
+            <input id="currentEmis" name="currentEmis" class="has-prefix" type="number" inputmode="decimal" placeholder="0 if no existing EMIs" aria-describedby="currentEmis-helper currentEmis-error" />
+          </div>
+          <p id="currentEmis-helper" class="helper">Total of all loans you currently pay every month (enter 0 if none).</p>
+          <p id="currentEmis-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Credit Score (Optional) -->
+        <div class="field">
+          <label for="creditScore">Credit Score<span class="optional-tag">(Optional)</span></label>
+          <input id="creditScore" name="creditScore" type="number" inputmode="numeric" placeholder="e.g., 720 (300 to 900)" aria-describedby="creditScore-helper creditScore-error" />
+          <p id="creditScore-helper" class="helper">Leave blank for a provisional estimate. Sample minimum: 650.</p>
+          <p id="creditScore-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Desired Loan Amount -->
+        <div class="field">
+          <label for="loanAmount">Desired Loan Amount (Rs)<span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">Rs</span>
+            <input id="loanAmount" name="loanAmount" class="has-prefix" type="number" inputmode="decimal" placeholder="e.g., 200000" aria-describedby="loanAmount-error" />
+          </div>
+          <p id="loanAmount-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <!-- Tenure -->
+        <div class="field">
+          <label for="tenure">Loan Tenure (months)<span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="tenure" name="tenure" type="number" inputmode="numeric" placeholder="e.g., 24 (6 to 84 months)" aria-describedby="tenure-helper tenure-error" />
+          <p id="tenure-helper" class="helper">Repayment duration between 6 and 84 months (0.5 to 7 years).</p>
+          <p id="tenure-error" class="error-msg" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Check Eligibility</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <div class="accordion">
+        <button type="button" id="rules-toggle-form" class="accordion-trigger" aria-expanded="false" aria-controls="rules-panel-form">
+          <span>How this estimate works</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="rules-panel-form" class="accordion-panel">
+          <p style="margin: 12px 0 6px;"><strong>Sample dummy rules (not real lender policy):</strong></p>
+          <ul>
+            <li>Age must be between <strong>21 and 60 years</strong> (inclusive).</li>
+            <li>Monthly income must be at least <strong>Rs 20,000</strong>.</li>
+            <li>Total EMIs (current + new) must be <strong>50% of monthly income or less</strong>.</li>
+            <li>If entered, credit score must be <strong>650 or higher</strong> (up to 900).</li>
+            <li>Interest rate is fixed at <strong>14% per year</strong> (reducing balance).</li>
+          </ul>
+          <p style="margin: 0;"><strong>What is EMI?</strong> An Equated Monthly Instalment (EMI) is the fixed amount you pay each month to repay the loan plus interest over your chosen tenure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: RESULT SCREEN -->
+    <section id="result-screen" class="card hidden" aria-labelledby="result-status-title">
+      <button type="button" id="edit-top-btn" class="btn-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Edit Inputs / Try Again
+      </button>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        <span id="status-icon" aria-hidden="true"></span>
+        <div>
+          <h2 id="result-status-title"></h2>
+          <p id="result-status-sub"></p>
+        </div>
+      </div>
+
+      <div id="input-summary" class="summary-strip" aria-label="Inputs used"></div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Maximum Loan Amount</div>
+          <div id="metric-max-loan" class="metric-value">Rs 0</div>
+          <div id="metric-max-loan-sub" class="metric-sub">Based on 50% EMI limit</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Estimated Monthly EMI</div>
+          <div id="metric-emi" class="metric-value">Rs 0</div>
+          <div id="metric-emi-sub" class="metric-sub">For requested loan at 14% p.a.</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>EMI vs. 50% Income Limit</h3>
+        <div class="bar-track" aria-hidden="true">
+          <div id="bar-current" class="bar-seg bar-current" style="width: 0%"></div>
+          <div id="bar-new" class="bar-seg bar-new" style="width: 0%"></div>
+        </div>
+        <div class="bar-legend">
+          <span class="legend-item"><span class="dot" style="background: #64748b;"></span>Current EMIs</span>
+          <span class="legend-item"><span id="legend-new-dot" class="dot" style="background: #1d4ed8;"></span>New Loan EMI</span>
+          <span class="legend-item"><span class="dot" style="background: #e2e8f0;"></span>Remaining Limit</span>
+        </div>
+        <p id="bar-summary" class="bar-summary"></p>
+      </div>
+
+      <div id="age-warning" class="notice notice-warn hidden" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span id="age-warning-text"></span>
+      </div>
+
+      <div class="section-box">
+        <h3 id="reasons-heading">Rule Check Breakdown</h3>
+        <ul id="reasons-list" class="check-list"></ul>
+      </div>
+
+      <div class="section-box section-tips">
+        <h3 id="tips-heading">How to Improve</h3>
+        <ul id="tips-list" class="tips-list"></ul>
+      </div>
+
+      <div class="notice notice-info" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>
+          <strong>This result is only an estimate based on sample rules and is not a loan approval.</strong> Processing fees, GST, and lender-specific credit checks are not included.
+        </span>
+      </div>
+
+      <button type="button" id="edit-bottom-btn" class="btn btn-primary">Edit Inputs / Try Again</button>
+
+      <div class="accordion">
+        <button type="button" id="rules-toggle-result" class="accordion-trigger" aria-expanded="false" aria-controls="rules-panel-result">
+          <span>How this estimate works</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="rules-panel-result" class="accordion-panel">
+          <p style="margin: 12px 0 6px;"><strong>Sample dummy rules (not real lender policy):</strong></p>
+          <ul>
+            <li>Age: <strong>21 to 60 years</strong> (inclusive).</li>
+            <li>Monthly income: at least <strong>Rs 20,000</strong>.</li>
+            <li>Total EMIs: <strong>50% of income or less</strong>.</li>
+            <li>Credit score (if entered): <strong>650 to 900</strong>.</li>
+            <li>Interest rate: fixed <strong>14% per year</strong> (reducing balance formula).</li>
+          </ul>
+          <p style="margin: 0;"><strong>EMI Formula:</strong> P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r = 14 ÷ 12 ÷ 100 and n = tenure in months.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Portfolio Demo · Runs locally in your browser · No data is saved or sent anywhere</p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Single editable config object for all dummy sample rules.
+      const RULES = {
+        minAge: 21,
+        maxAge: 60,
+        inputMinAge: 18,
+        inputMaxAge: 80,
+        minIncome: 20000,
+        maxEmiRatio: 0.5,
+        minCreditScore: 650,
+        inputMinCreditScore: 300,
+        inputMaxCreditScore: 900,
+        annualInterestRate: 14,
+        minTenureMonths: 6,
+        maxTenureMonths: 84
+      };
+
+      const ICONS = {
+        check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+        warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+        cross: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>',
+        rowOk: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        rowFail: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+        rowSkip: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="12" x2="15" y2="12"></line></svg>'
+      };
+
+      const INR_FORMAT = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+      function formatRs(value) {
+        return "Rs " + INR_FORMAT.format(Math.round(value));
+      }
+
+      // DOM refs
+      const formScreen = document.getElementById("form-screen");
+      const resultScreen = document.getElementById("result-screen");
+      const form = document.getElementById("eligibility-form");
+      const errorSummary = document.getElementById("error-summary");
+      const errorSummaryText = document.getElementById("error-summary-text");
+      const resetBtn = document.getElementById("reset-btn");
+      const editTopBtn = document.getElementById("edit-top-btn");
+      const editBottomBtn = document.getElementById("edit-bottom-btn");
+      const jobTypeGroup = document.getElementById("jobType-group");
+
+      const fieldIds = ["age", "income", "currentEmis", "creditScore", "loanAmount", "tenure"];
+
+      // Pure calculation helpers
+      function calculateEmi(principal, annualRate, months) {
+        const r = annualRate / 12 / 100;
+        if (r === 0) return principal / months;
+        const factor = Math.pow(1 + r, months);
+        return (principal * r * factor) / (factor - 1);
+      }
+
+      function calculateMaxLoan(availableEmi, annualRate, months) {
+        if (availableEmi <= 0) return 0;
+        const r = annualRate / 12 / 100;
+        if (r === 0) return availableEmi * months;
+        const factor = Math.pow(1 + r, months);
+        return (availableEmi * (factor - 1)) / (r * factor);
+      }
+
+      // Validation helpers
+      function isWholeNumberString(str) {
+        return /^\d+$/.test(str);
+      }
+
+      function isValidDecimalString(str) {
+        return /^-?\d+(\.\d+)?$/.test(str);
+      }
+
+      function setFieldError(id, message) {
+        const errEl = document.getElementById(id + "-error");
+        if (id === "jobType") {
+          if (message) {
+            jobTypeGroup.classList.add("invalid");
+            errEl.textContent = "! " + message;
+            errEl.classList.add("visible");
+          } else {
+            jobTypeGroup.classList.remove("invalid");
+            errEl.textContent = "";
+            errEl.classList.remove("visible");
+          }
+          return;
+        }
+        const input = document.getElementById(id);
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+          errEl.textContent = "! " + message;
+          errEl.classList.add("visible");
+        } else {
+          input.removeAttribute("aria-invalid");
+          errEl.textContent = "";
+          errEl.classList.remove("visible");
+        }
+      }
+
+      function clearAllErrors() {
+        fieldIds.forEach(function (id) {
+          setFieldError(id, "");
+        });
+        setFieldError("jobType", "");
+        errorSummary.classList.add("hidden");
+      }
+
+      function validateForm() {
+        clearAllErrors();
+        const errors = [];
+        const data = {};
+
+        // Age
+        const ageRaw = document.getElementById("age").value.trim();
+        if (!ageRaw) {
+          errors.push({ id: "age", msg: "Please enter your age." });
+        } else if (!isWholeNumberString(ageRaw)) {
+          errors.push({ id: "age", msg: "Enter a whole number between " + RULES.inputMinAge + " and " + RULES.inputMaxAge + "." });
+        } else {
+          const age = Number(ageRaw);
+          if (age < RULES.inputMinAge || age > RULES.inputMaxAge) {
+            errors.push({ id: "age", msg: "Enter a whole number between " + RULES.inputMinAge + " and " + RULES.inputMaxAge + "." });
+          } else {
+            data.age = age;
+          }
+        }
+
+        // Monthly Income
+        const incomeRaw = document.getElementById("income").value.trim();
+        if (!incomeRaw) {
+          errors.push({ id: "income", msg: "Please enter your monthly income." });
+        } else if (!isValidDecimalString(incomeRaw) || Number(incomeRaw) <= 0 || !Number.isFinite(Number(incomeRaw))) {
+          errors.push({ id: "income", msg: "Monthly income must be greater than 0." });
+        } else {
+          data.income = Number(incomeRaw);
+        }
+
+        // Job Type
+        const checkedJob = form.querySelector('input[name="jobType"]:checked');
+        if (!checkedJob) {
+          errors.push({ id: "jobType", msg: "Please select Salaried or Self-Employed." });
+        } else {
+          data.jobType = checkedJob.value;
+        }
+
+        // Current EMIs
+        const emiRaw = document.getElementById("currentEmis").value.trim();
+        if (!emiRaw) {
+          errors.push({ id: "currentEmis", msg: "Please enter your current EMIs (enter 0 if none)." });
+        } else if (!isValidDecimalString(emiRaw) || Number(emiRaw) < 0 || !Number.isFinite(Number(emiRaw))) {
+          errors.push({ id: "currentEmis", msg: "Current EMIs cannot be negative." });
+        } else {
+          data.currentEmis = Number(emiRaw);
+        }
+
+        // Credit Score (Optional)
+        const scoreRaw = document.getElementById("creditScore").value.trim();
+        if (!scoreRaw) {
+          data.creditScore = null;
+        } else if (!isWholeNumberString(scoreRaw)) {
+          errors.push({ id: "creditScore", msg: "Enter a whole number between " + RULES.inputMinCreditScore + " and " + RULES.inputMaxCreditScore + ", or leave blank." });
+        } else {
+          const score = Number(scoreRaw);
+          if (score < RULES.inputMinCreditScore || score > RULES.inputMaxCreditScore) {
+            errors.push({ id: "creditScore", msg: "Credit score must be between " + RULES.inputMinCreditScore + " and " + RULES.inputMaxCreditScore + ", or leave blank." });
+          } else {
+            data.creditScore = score;
+          }
+        }
+
+        // Desired Loan Amount
+        const loanRaw = document.getElementById("loanAmount").value.trim();
+        if (!loanRaw) {
+          errors.push({ id: "loanAmount", msg: "Please enter your desired loan amount." });
+        } else if (!isValidDecimalString(loanRaw) || Number(loanRaw) <= 0 || !Number.isFinite(Number(loanRaw))) {
+          errors.push({ id: "loanAmount", msg: "Loan amount must be greater than 0." });
+        } else {
+          data.loanAmount = Number(loanRaw);
+        }
+
+        // Tenure
+        const tenureRaw = document.getElementById("tenure").value.trim();
+        if (!tenureRaw) {
+          errors.push({ id: "tenure", msg: "Please enter the loan tenure in months." });
+        } else if (!isWholeNumberString(tenureRaw)) {
+          errors.push({ id: "tenure", msg: "Enter a whole number between " + RULES.minTenureMonths + " and " + RULES.maxTenureMonths + " months." });
+        } else {
+          const tenure = Number(tenureRaw);
+          if (tenure < RULES.minTenureMonths || tenure > RULES.maxTenureMonths) {
+            errors.push({ id: "tenure", msg: "Tenure must be between " + RULES.minTenureMonths + " and " + RULES.maxTenureMonths + " months." });
+          } else {
+            data.tenure = tenure;
+          }
+        }
+
+        if (errors.length > 0) {
+          errors.forEach(function (err) {
+            setFieldError(err.id, err.msg);
+          });
+          errorSummaryText.textContent =
+            errors.length === 1
+              ? "Please fix 1 highlighted field before checking."
+              : "Please fix " + errors.length + " highlighted fields before checking.";
+          errorSummary.classList.remove("hidden");
+
+          const firstId = errors[0].id === "jobType" ? "job-salaried" : errors[0].id;
+          const firstEl = document.getElementById(firstId);
+          if (firstEl) {
+            firstEl.focus();
+            firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return null;
+        }
+
+        return data;
+      }
+
+      // Independent rule engine
+      function evaluateEligibility(input) {
+        const rawEmi = calculateEmi(input.loanAmount, RULES.annualInterestRate, input.tenure);
+        const estimatedEmi = Math.round(rawEmi);
+        const maxTotalEmi = RULES.maxEmiRatio * input.income;
+        const availableEmi = maxTotalEmi - input.currentEmis;
+        const rawMaxLoan = calculateMaxLoan(availableEmi, RULES.annualInterestRate, input.tenure);
+        const maxLoanAmount = Math.max(0, Math.round(rawMaxLoan));
+        const totalEmi = input.currentEmis + rawEmi;
+
+        const rules = [];
+        const tips = [];
+
+        // Rule 1: Age 21 to 60
+        const agePassed = input.age >= RULES.minAge && input.age <= RULES.maxAge;
+        if (agePassed) {
+          rules.push({
+            status: "pass",
+            text: "Age (" + input.age + " years) is within the sample range of " + RULES.minAge + " to " + RULES.maxAge + "."
+          });
+        } else if (input.age < RULES.minAge) {
+          rules.push({
+            status: "fail",
+            text: "Age (" + input.age + " years) is below the sample minimum of " + RULES.minAge + " years."
+          });
+          tips.push("Wait until you turn " + RULES.minAge + " to apply under these sample rules.");
+        } else {
+          rules.push({
+            status: "fail",
+            text: "Age (" + input.age + " years) is above the sample maximum of " + RULES.maxAge + " years."
+          });
+          tips.push("Look for loan options designed for senior or retired applicants, or apply with an eligible co-applicant (general tip).");
+        }
+
+        // Rule 2: Income >= Rs 20,000
+        const incomePassed = input.income >= RULES.minIncome;
+        if (incomePassed) {
+          rules.push({
+            status: "pass",
+            text: "Monthly income (" + formatRs(input.income) + ") meets the sample minimum of " + formatRs(RULES.minIncome) + "."
+          });
+        } else {
+          rules.push({
+            status: "fail",
+            text: "Monthly income (" + formatRs(input.income) + ") is below the sample minimum of " + formatRs(RULES.minIncome) + "."
+          });
+          tips.push("Apply once your documented monthly income reaches at least " + formatRs(RULES.minIncome) + ".");
+        }
+
+        // Rule 3: Credit Score blank OR >= 650
+        let scorePassed = true;
+        const scoreSkipped = input.creditScore === null;
+        if (scoreSkipped) {
+          rules.push({
+            status: "skip",
+            text: "Credit score was not provided (skipped). A score below " + RULES.minCreditScore + " fails the sample rule."
+          });
+        } else if (input.creditScore >= RULES.minCreditScore) {
+          rules.push({
+            status: "pass",
+            text: "Credit score (" + input.creditScore + ") meets the sample minimum of " + RULES.minCreditScore + "."
+          });
+        } else {
+          scorePassed = false;
+          rules.push({
+            status: "fail",
+            text: "Credit score (" + input.creditScore + ") is below the sample minimum of " + RULES.minCreditScore + "."
+          });
+          tips.push("Pay existing EMIs and card bills on time, keep credit card usage low, and re-check once your score reaches " + RULES.minCreditScore + " or more.");
+        }
+
+        // Rule 4: Total EMIs <= 50% of income (with tiny floating-point tolerance)
+        const hasAvailableEmi = availableEmi > 0;
+        const emiCapPassed = hasAvailableEmi && totalEmi <= maxTotalEmi + 0.01;
+        const excessEmi = Math.max(0, Math.round(totalEmi - maxTotalEmi));
+
+        if (emiCapPassed) {
+          rules.push({
+            status: "pass",
+            text: "Total EMIs (" + formatRs(totalEmi) + "/mo) are within the 50% income limit (" + formatRs(maxTotalEmi) + "/mo)."
+          });
+        } else if (!hasAvailableEmi) {
+          rules.push({
+            status: "fail",
+            text: "Your current EMIs (" + formatRs(input.currentEmis) + "/mo) already meet or exceed 50% of your income (" + formatRs(maxTotalEmi) + "/mo), leaving no room for a new EMI."
+          });
+          tips.push("Reduce or close existing EMIs before taking a new loan so your total EMIs stay under 50% of income.");
+        } else {
+          rules.push({
+            status: "fail",
+            text: "Total EMIs (" + formatRs(totalEmi) + "/mo) exceed your 50% income limit (" + formatRs(maxTotalEmi) + "/mo) by " + formatRs(excessEmi) + "/mo."
+          });
+          const tenureNote =
+            input.tenure < RULES.maxTenureMonths
+              ? " or try a longer tenure (up to " + RULES.maxTenureMonths + " months) to reduce monthly EMI."
+              : ".";
+          tips.push(
+            "Lower your requested loan amount to " +
+              formatRs(maxLoanAmount) +
+              " or below" +
+              tenureNote
+          );
+          if (input.currentEmis > 0) {
+            tips.push("Paying off part of your current EMIs (" + formatRs(input.currentEmis) + "/mo) would also free up more loan room.");
+          }
+        }
+
+        // Status assignment
+        const hardRulesPass = agePassed && incomePassed && scorePassed && hasAvailableEmi;
+        let statusKey = "ineligible";
+        let statusTitle = "Not Eligible";
+        let statusSub = "One or more sample rules were not met. See all reasons and improvement steps below.";
+
+        if (!hardRulesPass) {
+          statusKey = "ineligible";
+          statusTitle = "Not Eligible";
+          statusSub = "One or more sample rules were not met. Review every failed item below.";
+        } else if (!emiCapPassed) {
+          statusKey = "over";
+          statusTitle = "Not Eligible for Requested Amount";
+          statusSub =
+            "You meet the age, income" +
+            (scoreSkipped ? " (score skipped)" : ", and credit score") +
+            " rules, but the requested loan EMI exceeds the 50% limit. You may qualify for up to " +
+            formatRs(maxLoanAmount) +
+            " for this tenure.";
+        } else if (scoreSkipped) {
+          statusKey = "provisional";
+          statusTitle = "Eligible — Provisional";
+          statusSub = "You meet all checked sample rules, but your credit score was not provided. A score below " + RULES.minCreditScore + " would fail the sample rule.";
+        } else {
+          statusKey = "eligible";
+          statusTitle = "Eligible (Estimate)";
+          statusSub = "Your details meet all sample rules checked in this tool.";
+        }
+
+        // Tailored job-type tip on failed results (or general tip when eligible)
+        if (statusKey === "ineligible" || statusKey === "over") {
+          if (input.jobType === "Self-Employed") {
+            tips.push("Self-employed tip: When you apply to a real lender, keep consistent bank statements and income tax returns ready.");
+          } else {
+            tips.push("Salaried tip: Keep recent payslips ready and review recurring EMIs before submitting a real application.");
+          }
+        } else {
+          tips.push("Avoid stretching all the way to the 50% EMI limit — keeping a monthly buffer makes repayments safer.");
+          if (scoreSkipped) {
+            tips.push("Check your actual credit score before applying with a real lender.");
+          }
+          if (input.jobType === "Self-Employed") {
+            tips.push("Self-employed tip: Lenders often ask for bank statements and tax returns to verify income.");
+          }
+        }
+
+        // Gentle warning only when Age <= 60 and loan ends after age 60
+        const maturityAge = input.age + input.tenure / 12;
+        const showAgeMaturityWarning = input.age <= RULES.maxAge && maturityAge > RULES.maxAge;
+
+        return {
+          statusKey: statusKey,
+          statusTitle: statusTitle,
+          statusSub: statusSub,
+          estimatedEmi: estimatedEmi,
+          rawEmi: rawEmi,
+          maxTotalEmi: maxTotalEmi,
+          totalEmi: totalEmi,
+          excessEmi: excessEmi,
+          maxLoanAmount: maxLoanAmount,
+          emiCapPassed: emiCapPassed,
+          showAgeMaturityWarning: showAgeMaturityWarning,
+          maturityAge: maturityAge,
+          rules: rules,
+          tips: tips
+        };
+      }
+
+      // Render Result Screen
+      function renderResult(input, res) {
+        // Banner
+        const banner = document.getElementById("status-banner");
+        banner.className = "status-banner status-" + res.statusKey;
+        const iconEl = document.getElementById("status-icon");
+        if (res.statusKey === "eligible") {
+          iconEl.innerHTML = ICONS.check;
+        } else if (res.statusKey === "provisional" || res.statusKey === "over") {
+          iconEl.innerHTML = ICONS.warn;
+        } else {
+          iconEl.innerHTML = ICONS.cross;
+        }
+        document.getElementById("result-status-title").textContent = res.statusTitle;
+        document.getElementById("result-status-sub").textContent = res.statusSub;
+
+        // Compact input summary
+        const summaryEl = document.getElementById("input-summary");
+        summaryEl.innerHTML = "";
+        const items = [
+          "Age: " + input.age,
+          "Income: " + formatRs(input.income) + "/mo",
+          "Job: " + input.jobType,
+          "Current EMIs: " + formatRs(input.currentEmis),
+          "Credit Score: " + (input.creditScore === null ? "Skipped" : input.creditScore),
+          "Requested: " + formatRs(input.loanAmount) + " / " + input.tenure + " mo"
+        ];
+        items.forEach(function (txt) {
+          const span = document.createElement("span");
+          span.textContent = txt;
+          summaryEl.appendChild(span);
+        });
+
+        // Metrics
+        document.getElementById("metric-max-loan").textContent = formatRs(res.maxLoanAmount);
+        document.getElementById("metric-max-loan-sub").textContent =
+          res.maxLoanAmount === 0
+            ? "No EMI room under 50% cap"
+            : "For " + input.tenure + " months at " + RULES.annualInterestRate + "% p.a.";
+
+        document.getElementById("metric-emi").textContent = formatRs(res.estimatedEmi) + "/mo";
+        document.getElementById("metric-emi-sub").textContent =
+          "On requested " + formatRs(input.loanAmount);
+
+        // EMI Bar (scaled against maxTotalEmi so 100% = 50% income limit)
+        const barCurrent = document.getElementById("bar-current");
+        const barNew = document.getElementById("bar-new");
+        const legendNewDot = document.getElementById("legend-new-dot");
+        const barSummary = document.getElementById("bar-summary");
+
+        const currentPct = Math.min(100, (input.currentEmis / res.maxTotalEmi) * 100);
+        const remainingPct = Math.max(0, 100 - currentPct);
+        const newPct = Math.min(remainingPct, (res.rawEmi / res.maxTotalEmi) * 100);
+
+        barCurrent.style.width = currentPct.toFixed(1) + "%";
+        barNew.style.width = newPct.toFixed(1) + "%";
+
+        const isOverBar = res.totalEmi > res.maxTotalEmi + 0.01;
+        barNew.classList.toggle("over", isOverBar);
+        legendNewDot.style.background = isOverBar ? "#dc2626" : "#1d4ed8";
+
+        const incomeShare = Math.round((res.totalEmi / input.income) * 100);
+        if (isOverBar) {
+          barSummary.className = "bar-summary over-text";
+          barSummary.textContent =
+            "Total EMIs: " +
+            formatRs(res.totalEmi) +
+            "/mo vs. limit " +
+            formatRs(res.maxTotalEmi) +
+            "/mo (" +
+            incomeShare +
+            "% of income — exceeds limit by " +
+            formatRs(res.excessEmi) +
+            "/mo).";
+        } else {
+          barSummary.className = "bar-summary";
+          barSummary.textContent =
+            "Total EMIs: " +
+            formatRs(res.totalEmi) +
+            "/mo out of " +
+            formatRs(res.maxTotalEmi) +
+            "/mo limit (" +
+            incomeShare +
+            "% of monthly income).";
+        }
+
+        // Age > 60 maturity warning
+        const ageWarnBox = document.getElementById("age-warning");
+        if (res.showAgeMaturityWarning) {
+          document.getElementById("age-warning-text").textContent =
+            "Heads-up: Your loan repayment would finish around age " +
+            res.maturityAge.toFixed(1).replace(/\.0$/, "") +
+            " (past age " +
+            RULES.maxAge +
+            "). Real lenders may require a shorter tenure.";
+          ageWarnBox.classList.remove("hidden");
+        } else {
+          ageWarnBox.classList.add("hidden");
+        }
+
+        // Sort failed rules first so problems stand out immediately
+        const sortedRules = res.rules.slice().sort(function (a, b) {
+          const order = { fail: 0, skip: 1, pass: 2 };
+          return order[a.status] - order[b.status];
+        });
+
+        document.getElementById("reasons-heading").textContent =
+          res.statusKey === "eligible" || res.statusKey === "provisional"
+            ? "Why you qualified"
+            : "Why you did not qualify (all rules checked)";
+
+        const reasonsList = document.getElementById("reasons-list");
+        reasonsList.innerHTML = "";
+        sortedRules.forEach(function (rule) {
+          const li = document.createElement("li");
+          li.className = "check-item";
+          const iconWrap = document.createElement("span");
+          iconWrap.setAttribute("aria-hidden", "true");
+          iconWrap.innerHTML =
+            rule.status === "fail" ? ICONS.rowFail : rule.status === "skip" ? ICONS.rowSkip : ICONS.rowOk;
+          const textEl = document.createElement("span");
+          textEl.textContent = rule.text;
+          li.appendChild(iconWrap);
+          li.appendChild(textEl);
+          reasonsList.appendChild(li);
+        });
+
+        // Tips
+        document.getElementById("tips-heading").textContent =
+          res.statusKey === "eligible" || res.statusKey === "provisional"
+            ? "Helpful next steps"
+            : "How to improve";
+
+        const tipsList = document.getElementById("tips-list");
+        tipsList.innerHTML = "";
+        res.tips.forEach(function (tip) {
+          const li = document.createElement("li");
+          li.textContent = tip;
+          tipsList.appendChild(li);
+        });
+
+        // Switch screens
+        formScreen.classList.add("hidden");
+        resultScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showFormScreen() {
+        resultScreen.classList.add("hidden");
+        formScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Wire events
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const data = validateForm();
+        if (!data) return;
+        const result = evaluateEligibility(data);
+        renderResult(data, result);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        clearAllErrors();
+      });
+
+      editTopBtn.addEventListener("click", showFormScreen);
+      editBottomBtn.addEventListener("click", showFormScreen);
+
+      // Clear individual field error as user edits
+      fieldIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener("input", function () {
+          if (el.getAttribute("aria-invalid") === "true") {
+            setFieldError(id, "");
+          }
+        });
+      });
+
+      form.querySelectorAll('input[name="jobType"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          setFieldError("jobType", "");
+        });
+      });
+
+      // Wire both accordions
+      function wireAccordion(triggerId, panelId) {
+        const trigger = document.getElementById(triggerId);
+        const panel = document.getElementById(panelId);
+        trigger.addEventListener("click", function () {
+          const expanded = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", String(!expanded));
+          panel.classList.toggle("open", !expanded);
+        });
+      }
+
+      wireAccordion("rules-toggle-form", "rules-panel-form");
+      wireAccordion("rules-toggle-result", "rules-panel-result");
+    })();
+  </script>
+</body>
+</html>
