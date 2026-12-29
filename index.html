@@ -60,6 +60,12 @@
       }
     }
 
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 760px;
+      }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border-light);
@@ -657,10 +663,700 @@
       color: #64748b;
       margin-top: 16px;
     }
+
+    /* Feature 1: Fictional Lender Comparison */
+    .lender-note {
+      margin: -4px 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .lender-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .lender-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .lender-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: #f8fafc;
+    }
+
+    .lender-card.is-eligible {
+      border-color: var(--eligible-border);
+      background: var(--eligible-bg);
+    }
+
+    .lender-card.is-provisional,
+    .lender-card.is-over {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .lender-card.is-ineligible {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .lender-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lender-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .lender-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .lender-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .lender-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .badge-eligible {
+      background: #dcfce7;
+      color: var(--eligible-text);
+    }
+
+    .badge-provisional,
+    .badge-over {
+      background: #fef3c7;
+      color: var(--warn-text);
+    }
+
+    .badge-ineligible {
+      background: #fee2e2;
+      color: var(--error-text);
+    }
+
+    .badge-best {
+      background: #dbeafe;
+      color: var(--info-text);
+    }
+
+    .lender-stats {
+      margin: 0;
+      padding: 8px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      font-size: 12px;
+    }
+
+    .lender-stat-label {
+      color: var(--muted);
+      display: block;
+    }
+
+    .lender-stat-val {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    .lender-rules-mini {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .lender-reason-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .lender-reason-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Feature 2: What-If Sliders */
+    .whatif-box {
+      padding: 16px;
+      border: 1.5px solid var(--info-border);
+      border-radius: var(--radius-sm);
+      background: var(--info-bg);
+      margin-bottom: 18px;
+    }
+
+    .whatif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .whatif-head h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--info-text);
+    }
+
+    .whatif-reset {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .whatif-reset:hover {
+      color: var(--primary-hover);
+    }
+
+    .slider-group {
+      margin-bottom: 14px;
+    }
+
+    .slider-group:last-of-type {
+      margin-bottom: 10px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .slider-label-row label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .slider-value {
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #bfdbfe;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      margin-top: -8px;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #bfdbfe;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .whatif-footnote {
+      margin: 6px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--info-border);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    /* Feature 3: Optional Callback Form (n8n webhook) */
+    .callback-box {
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .callback-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .callback-trigger:hover {
+      background: #f1f5f9;
+    }
+
+    .callback-trigger svg {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .callback-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .callback-panel {
+      display: none;
+      padding: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .callback-panel.open {
+      display: block;
+    }
+
+    select.form-select {
+      width: 100%;
+      height: 46px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    select.form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .consent-row.invalid {
+      border-color: #dc2626;
+      background: var(--error-bg);
+    }
+
+    .webhook-details {
+      margin: 12px 0 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background: #f8fafc;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .webhook-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .webhook-details .field {
+      margin: 10px 0 0;
+    }
+
+    .cb-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .cb-status-ok {
+      background: var(--eligible-bg);
+      border: 1px solid var(--eligible-border);
+      color: var(--eligible-text);
+    }
+
+    .cb-status-err {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .payload-pre {
+      margin: 8px 0 0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Feature 4: Top Navigation Tabs & Sample Dashboard */
+    .top-nav {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 14px;
+      background: #e2e8f0;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav-tab {
+      flex: 1;
+      height: 40px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #334155;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .sample-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: var(--warn-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      padding: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .donut-wrap {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .donut-svg {
+      width: 170px;
+      height: 170px;
+      flex-shrink: 0;
+    }
+
+    .chart-legend {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .chart-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hbar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .hbar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .vbar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-sub {
+      margin: -4px 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Feature 5: About This Project Page */
+    .doc-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .doc-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .doc-card:hover {
+      border-color: var(--primary);
+      background: var(--info-bg);
+    }
+
+    .doc-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .doc-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .doc-card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .doc-card-muted {
+      border-style: dashed;
+      background: var(--surface);
+    }
+
+    .about-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .about-list li {
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
   <main class="app-shell">
+    <!-- Top Navigation Tabs -->
+    <nav class="top-nav" role="tablist" aria-label="App pages">
+      <button type="button" id="tab-btn-checker" class="nav-tab" role="tab" aria-selected="true" aria-controls="tab-checker">Checker</button>
+      <button type="button" id="tab-btn-dashboard" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-dashboard">Dashboard</button>
+      <button type="button" id="tab-btn-about" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-about">About</button>
+    </nav>
+
+    <div id="tab-checker" role="tabpanel" aria-labelledby="tab-btn-checker">
     <!-- SCREEN 1: INPUT FORM -->
     <section id="form-screen" class="card" aria-labelledby="app-title">
       <header class="header">
@@ -671,7 +1367,7 @@
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          No name, phone, PAN, or Aadhaar asked
+          No PAN or Aadhaar · Check runs locally in browser
         </div>
       </header>
 
@@ -682,7 +1378,7 @@
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <span>
-          <strong>Estimate only — not a loan approval.</strong> All checks use sample dummy rules (14% p.a. interest rate), not real company policies. Everything stays in your browser.
+          <strong>Estimate only — not a loan approval.</strong> All checks use sample dummy rules (14% p.a. interest rate), not real company policies. The eligibility check runs locally in your browser; data is only sent if you submit the optional demo callback form with consent.
         </span>
       </div>
 
@@ -818,6 +1514,40 @@
 
       <div id="input-summary" class="summary-strip" aria-label="Inputs used"></div>
 
+      <!-- Feature 2: Live What-If Sliders -->
+      <div class="whatif-box" aria-labelledby="whatif-heading">
+        <div class="whatif-head">
+          <h3 id="whatif-heading">What-If Explorer (Live Results)</h3>
+          <button type="button" id="whatif-reset-btn" class="whatif-reset hidden">Reset to submitted values</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="whatif-loan">Loan Amount</label>
+            <span id="whatif-loan-val" class="slider-value">Rs 0</span>
+          </div>
+          <input id="whatif-loan" type="range" min="10000" max="2000000" step="1000" value="200000" />
+          <div class="slider-bounds">
+            <span id="whatif-loan-min">Rs 10,000</span>
+            <span id="whatif-loan-max">Rs 20,00,000</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <label for="whatif-tenure">Loan Tenure</label>
+            <span id="whatif-tenure-val" class="slider-value">24 months</span>
+          </div>
+          <input id="whatif-tenure" type="range" min="6" max="84" step="1" value="24" />
+          <div class="slider-bounds">
+            <span>6 mo</span>
+            <span>84 mo (7 yrs)</span>
+          </div>
+        </div>
+
+        <p id="whatif-interest-note" class="whatif-footnote"></p>
+      </div>
+
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-label">Maximum Loan Amount</div>
@@ -864,6 +1594,80 @@
         <ul id="tips-list" class="tips-list"></ul>
       </div>
 
+      <!-- Feature 1: 3 Fictional Lenders Comparison -->
+      <section class="section-box" aria-labelledby="lender-compare-heading">
+        <h3 id="lender-compare-heading">Compare 3 Fictional Lenders (Sample Rules)</h3>
+        <p class="lender-note">
+          These lenders and their rules are <strong>fictional dummy values</strong> for demonstration only—not real banks or loan offers.
+        </p>
+        <div id="lender-grid" class="lender-grid"></div>
+      </section>
+
+      <!-- Feature 3: Optional Demo Callback Form (n8n Webhook) -->
+      <section class="callback-box" aria-label="Optional demo callback form">
+        <button type="button" id="callback-toggle" class="callback-trigger" aria-expanded="false" aria-controls="callback-panel">
+          <span>Request a Demo Callback (Optional · Dummy Data)</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="callback-panel" class="callback-panel">
+          <div class="notice notice-warn" role="note" style="margin-bottom: 14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span><strong>Demo only — use dummy details.</strong> Do <strong>not</strong> enter your real phone number, PAN, or Aadhaar.</span>
+          </div>
+
+          <form id="callback-form" novalidate>
+            <div class="field">
+              <label for="cb-name">Dummy Name / Alias<span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="cb-name" type="text" placeholder="e.g., Demo User" aria-describedby="cb-name-error" />
+              <p id="cb-name-error" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="cb-contact">Dummy Phone or Email<span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="cb-contact" type="text" placeholder="e.g., 9999900000 or demo@example.com" aria-describedby="cb-contact-error" />
+              <p id="cb-contact-error" class="error-msg" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="cb-slot">Preferred Time Slot</label>
+              <select id="cb-slot" class="form-select">
+                <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-bottom: 12px;">
+              <label id="cb-consent-label" class="consent-row" for="cb-consent">
+                <input id="cb-consent" type="checkbox" aria-describedby="cb-consent-error" />
+                <span>I understand this is a portfolio demo and consent to sending these dummy callback details and my estimated loan summary to the configured n8n webhook URL.</span>
+              </label>
+              <p id="cb-consent-error" class="error-msg" role="alert"></p>
+            </div>
+
+            <details class="webhook-details">
+              <summary>Webhook Settings (for live n8n testing)</summary>
+              <div class="field">
+                <label for="cb-webhook-url">n8n Webhook URL<span class="optional-tag">(Optional)</span></label>
+                <input id="cb-webhook-url" type="text" placeholder="https://your-n8n-instance/webhook/loan-callback" aria-describedby="cb-webhook-error" />
+                <p class="helper">Leave blank to run in <strong>Demo Simulation Mode</strong> (no network request; shows the exact JSON payload below).</p>
+                <p id="cb-webhook-error" class="error-msg" role="alert"></p>
+              </div>
+            </details>
+
+            <button type="submit" id="cb-submit-btn" class="btn btn-primary">Send Demo Callback Request</button>
+          </form>
+
+          <div id="cb-status" class="cb-status hidden" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
       <div class="notice notice-info" role="note">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
@@ -897,8 +1701,121 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <p class="footer-note">Portfolio Demo · Runs locally in your browser · No data is saved or sent anywhere</p>
+    <!-- FEATURE 4: SAMPLE DATA DASHBOARD -->
+    <section id="tab-dashboard" class="card hidden" role="tabpanel" aria-labelledby="tab-btn-dashboard">
+      <header class="header">
+        <h1>Metrics Dashboard <span class="sample-tag">Sample Data</span></h1>
+        <p>Illustrative example of how a Product Manager could monitor this checker after launch.</p>
+      </header>
+
+      <div class="notice notice-warn" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>
+          <strong>SAMPLE / DEMO DATA ONLY.</strong> All charts and figures below are fictional placeholder numbers—not real user research, live traffic, or actual approval rates.
+        </span>
+      </div>
+
+      <div id="dash-kpis" class="kpi-grid"></div>
+
+      <div class="section-box">
+        <h3>Outcome Distribution <span class="sample-tag">Sample</span></h3>
+        <p class="chart-sub">Share of 500 illustrative checks across the 4 result states.</p>
+        <div class="donut-wrap">
+          <svg id="chart-outcomes" class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="Sample outcome distribution donut chart"></svg>
+          <ul id="chart-outcomes-legend" class="chart-legend"></ul>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>Top Failed Rules <span class="sample-tag">Sample</span></h3>
+        <p class="chart-sub">Primary reason across the 190 illustrative non-qualifying checks (Loan Too High + Not Eligible).</p>
+        <div id="chart-reasons" class="hbar-list"></div>
+      </div>
+
+      <div class="section-box">
+        <h3>Fictional Lender Match Rate <span class="sample-tag">Sample</span></h3>
+        <p class="chart-sub">Percent of 500 illustrative checks meeting each fictional lender's rules (including provisional).</p>
+        <svg id="chart-lenders" class="vbar-svg" viewBox="0 0 420 210" role="img" aria-label="Sample fictional lender match rate bar chart"></svg>
+      </div>
+
+      <p class="helper" style="margin: 0;">
+        *Note: In a real pilot, these placeholders would be replaced with anonymous aggregate analytics aligned with the PRD Success Metrics (no PAN, Aadhaar, or personal identity stored).
+      </p>
+    </section>
+
+    <!-- FEATURE 5: ABOUT THIS PROJECT PAGE -->
+    <section id="tab-about" class="card hidden" role="tabpanel" aria-labelledby="tab-btn-about">
+      <header class="header">
+        <h1>About This Project</h1>
+        <p>Portfolio project built for a <strong>Product Management Intern (AI &amp; Automation)</strong> application.</p>
+      </header>
+
+      <div class="section-box">
+        <h3>Problem &amp; Goal</h3>
+        <p style="margin: 0; font-size: 13.5px; color: var(--text);">
+          People often apply for loans without knowing if they meet basic eligibility rules (age, income, existing EMIs, credit score) and may face rejection after long forms. This tool gives a fast, plain-English estimate, compares 3 fictional lenders, lets users explore what-if scenarios live, and explains what to improve.
+        </p>
+      </div>
+
+      <div class="section-box section-tips">
+        <h3>AI &amp; Automation Approach</h3>
+        <ul class="about-list">
+          <li><strong>Deterministic Rules First:</strong> Pass/fail status and rupee math live inside transparent config objects (<code>RULES</code> and <code>LENDERS</code>) so every result is explainable and auditable.</li>
+          <li><strong>Workflow Automation Demo:</strong> The optional callback form outputs an n8n-ready JSON webhook payload (runs in Demo Simulation Mode by default when no URL is configured).</li>
+          <li><strong>Future v2 AI Scope:</strong> Plain-English Q&amp;A assistant grounded only in rule-engine outputs—never deciding eligibility inside an LLM.</li>
+        </ul>
+      </div>
+
+      <div class="section-box">
+        <h3>Project Deliverables &amp; Links</h3>
+        <p class="chart-sub">All product docs are hosted in the public GitHub repository.</p>
+        <div class="doc-links">
+          <a class="doc-card" href="https://github.com/Harshit7973/loan-eligibility-checker/blob/main/docs/01-prd.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">PRD (Product Requirements) ↗</span>
+            <span class="doc-card-desc">Problem, target users, goals, rules, out-of-scope, metrics, risks &amp; assumptions.</span>
+          </a>
+          <a class="doc-card" href="https://github.com/Harshit7973/loan-eligibility-checker/blob/main/docs/03-user-flow.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">User Flow (Mermaid) ↗</span>
+            <span class="doc-card-desc">End-to-end flow and parallel independent rule evaluation diagram.</span>
+          </a>
+          <a class="doc-card" href="https://github.com/Harshit7973/loan-eligibility-checker/blob/main/docs/02-user-stories.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">User Stories &amp; Criteria ↗</span>
+            <span class="doc-card-desc">MVP Must/Should stories with Given/When/Then acceptance criteria.</span>
+          </a>
+          <a class="doc-card" href="https://github.com/Harshit7973/loan-eligibility-checker/blob/main/docs/05-test-cases.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">QA Test Cases ↗</span>
+            <span class="doc-card-desc">36 manual functional, boundary, wrong-input, privacy &amp; edge test cases.</span>
+          </a>
+          <a class="doc-card doc-card-muted" href="https://github.com/Harshit7973/loan-eligibility-checker/blob/main/docs/04-wireframes-figma-notes.md" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">Wireframes &amp; Figma Notes ↗</span>
+            <span class="doc-card-desc">Low-fidelity screen wireframes and Figma setup guide. <em>(Live Figma URL not added yet.)</em></span>
+          </a>
+          <a class="doc-card" href="https://github.com/Harshit7973/loan-eligibility-checker" target="_blank" rel="noopener noreferrer">
+            <span class="doc-card-title">GitHub Repository ↗</span>
+            <span class="doc-card-desc">Full single-file HTML MVP source code, README, and docs.</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="notice notice-info" role="note" style="margin-bottom: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>
+          <strong>Disclaimer &amp; Privacy:</strong> All eligibility rules, fictional lenders, and dashboard charts use dummy sample values—not real company policies or user research. The eligibility check runs locally in your browser; data is only sent if you submit the optional demo callback form with consent. No PAN or Aadhaar is ever requested.
+        </span>
+      </div>
+    </section>
+
+    <p class="footer-note">Portfolio Demo · Eligibility check runs locally in your browser · Data is only sent if you submit the optional callback form with consent</p>
   </main>
 
   <script>
@@ -920,6 +1837,52 @@
         minTenureMonths: 6,
         maxTenureMonths: 84
       };
+
+      // Feature 1: 3 fictional lenders with dummy sample rules (not real companies).
+      const LENDERS = [
+        {
+          id: "horizon",
+          name: "Horizon Finance",
+          tag: "Baseline sample rules",
+          minAge: RULES.minAge,
+          maxAge: RULES.maxAge,
+          minIncome: RULES.minIncome,
+          maxEmiRatio: RULES.maxEmiRatio,
+          minCreditScore: RULES.minCreditScore,
+          annualInterestRate: RULES.annualInterestRate,
+          minTenureMonths: RULES.minTenureMonths,
+          maxTenureMonths: RULES.maxTenureMonths
+        },
+        {
+          id: "summit",
+          name: "Summit Bank",
+          tag: "Stricter, lower rate",
+          minAge: 23,
+          maxAge: 58,
+          minIncome: 35000,
+          maxEmiRatio: 0.45,
+          minCreditScore: 720,
+          annualInterestRate: 11.5,
+          minTenureMonths: 12,
+          maxTenureMonths: 60
+        },
+        {
+          id: "quickstart",
+          name: "QuickStart NBFC",
+          tag: "Flexible, higher rate",
+          minAge: 21,
+          maxAge: 65,
+          minIncome: 15000,
+          maxEmiRatio: 0.55,
+          minCreditScore: 600,
+          annualInterestRate: 18,
+          minTenureMonths: 6,
+          maxTenureMonths: 48
+        }
+      ];
+
+      // Editable default n8n webhook URL (leave blank for safe Demo Simulation Mode).
+      const DEFAULT_N8N_WEBHOOK_URL = "";
 
       const ICONS = {
         check: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
@@ -945,6 +1908,29 @@
       const editTopBtn = document.getElementById("edit-top-btn");
       const editBottomBtn = document.getElementById("edit-bottom-btn");
       const jobTypeGroup = document.getElementById("jobType-group");
+      const whatifLoanSlider = document.getElementById("whatif-loan");
+      const whatifTenureSlider = document.getElementById("whatif-tenure");
+      const whatifLoanVal = document.getElementById("whatif-loan-val");
+      const whatifTenureVal = document.getElementById("whatif-tenure-val");
+      const whatifLoanMin = document.getElementById("whatif-loan-min");
+      const whatifLoanMax = document.getElementById("whatif-loan-max");
+      const whatifResetBtn = document.getElementById("whatif-reset-btn");
+      const whatifInterestNote = document.getElementById("whatif-interest-note");
+      const callbackToggle = document.getElementById("callback-toggle");
+      const callbackPanel = document.getElementById("callback-panel");
+      const callbackForm = document.getElementById("callback-form");
+      const cbNameInput = document.getElementById("cb-name");
+      const cbContactInput = document.getElementById("cb-contact");
+      const cbSlotSelect = document.getElementById("cb-slot");
+      const cbConsentInput = document.getElementById("cb-consent");
+      const cbConsentLabel = document.getElementById("cb-consent-label");
+      const cbWebhookInput = document.getElementById("cb-webhook-url");
+      const cbSubmitBtn = document.getElementById("cb-submit-btn");
+      const cbStatus = document.getElementById("cb-status");
+
+      let submittedInput = null;
+      let activeInput = null;
+      let lastResult = null;
 
       const fieldIds = ["age", "income", "currentEmis", "creditScore", "loanAmount", "tenure"];
 
@@ -1292,8 +2278,215 @@
         };
       }
 
+      // Feature 1: Evaluate one fictional lender independently.
+      function evaluateLender(input, lender) {
+        const rawEmi = calculateEmi(input.loanAmount, lender.annualInterestRate, input.tenure);
+        const estimatedEmi = Math.round(rawEmi);
+        const maxTotalEmi = lender.maxEmiRatio * input.income;
+        const availableEmi = maxTotalEmi - input.currentEmis;
+        const rawMaxLoan = calculateMaxLoan(availableEmi, lender.annualInterestRate, input.tenure);
+        const maxLoanAmount = Math.max(0, Math.round(rawMaxLoan));
+        const totalEmi = input.currentEmis + rawEmi;
+
+        const reasons = [];
+        const agePassed = input.age >= lender.minAge && input.age <= lender.maxAge;
+        const incomePassed = input.income >= lender.minIncome;
+        const tenurePassed = input.tenure >= lender.minTenureMonths && input.tenure <= lender.maxTenureMonths;
+        const scoreSkipped = input.creditScore === null;
+        const scorePassed = scoreSkipped || input.creditScore >= lender.minCreditScore;
+        const hasAvailableEmi = availableEmi > 0;
+        const emiCapPassed = hasAvailableEmi && totalEmi <= maxTotalEmi + 0.01;
+
+        if (!agePassed) {
+          reasons.push("Age must be " + lender.minAge + "–" + lender.maxAge + " yrs.");
+        }
+        if (!incomePassed) {
+          reasons.push("Income below " + formatRs(lender.minIncome) + "/mo.");
+        }
+        if (!scorePassed) {
+          reasons.push("Score below " + lender.minCreditScore + ".");
+        }
+        if (!tenurePassed) {
+          reasons.push("Tenure must be " + lender.minTenureMonths + "–" + lender.maxTenureMonths + " mo.");
+        }
+        if (!hasAvailableEmi) {
+          reasons.push("Current EMIs hit " + Math.round(lender.maxEmiRatio * 100) + "% limit.");
+        } else if (!emiCapPassed) {
+          reasons.push("EMI exceeds " + Math.round(lender.maxEmiRatio * 100) + "% limit (max " + formatRs(maxLoanAmount) + ").");
+        }
+
+        const hardPass = agePassed && incomePassed && scorePassed && tenurePassed && hasAvailableEmi;
+        let statusKey = "ineligible";
+        let badgeText = "Not Eligible";
+
+        if (!hardPass) {
+          statusKey = "ineligible";
+          badgeText = "Not Eligible";
+        } else if (!emiCapPassed) {
+          statusKey = "over";
+          badgeText = "Loan Too High";
+        } else if (scoreSkipped) {
+          statusKey = "provisional";
+          badgeText = "Provisional";
+          reasons.push("Credit score skipped (min " + lender.minCreditScore + ").");
+        } else {
+          statusKey = "eligible";
+          badgeText = "Eligible (Est.)";
+          reasons.push("Meets all sample rules.");
+        }
+
+        return {
+          lender: lender,
+          statusKey: statusKey,
+          badgeText: badgeText,
+          estimatedEmi: estimatedEmi,
+          maxLoanAmount: maxLoanAmount,
+          reasons: reasons
+        };
+      }
+
+      function renderLenderComparison(input) {
+        const grid = document.getElementById("lender-grid");
+        grid.innerHTML = "";
+        const evaluations = LENDERS.map(function (lender) {
+          return evaluateLender(input, lender);
+        });
+
+        // Highlight lowest EMI only when 2+ lenders are eligible/provisional.
+        const qualifying = evaluations.filter(function (ev) {
+          return ev.statusKey === "eligible" || ev.statusKey === "provisional";
+        });
+        let lowestEmiId = null;
+        if (qualifying.length >= 2) {
+          qualifying.sort(function (a, b) {
+            return a.estimatedEmi - b.estimatedEmi;
+          });
+          lowestEmiId = qualifying[0].lender.id;
+        }
+
+        evaluations.forEach(function (ev) {
+          const l = ev.lender;
+          const card = document.createElement("article");
+          card.className = "lender-card is-" + ev.statusKey;
+
+          const head = document.createElement("div");
+          head.className = "lender-head";
+
+          const name = document.createElement("h4");
+          name.className = "lender-name";
+          name.textContent = l.name;
+
+          const tag = document.createElement("span");
+          tag.className = "lender-tag";
+          tag.textContent = l.tag;
+
+          const badges = document.createElement("div");
+          badges.className = "lender-badges";
+
+          const statusBadge = document.createElement("span");
+          statusBadge.className = "lender-badge badge-" + ev.statusKey;
+          statusBadge.textContent = ev.badgeText;
+          badges.appendChild(statusBadge);
+
+          if (lowestEmiId === l.id) {
+            const bestBadge = document.createElement("span");
+            bestBadge.className = "lender-badge badge-best";
+            bestBadge.textContent = "Lowest EMI";
+            badges.appendChild(bestBadge);
+          }
+
+          head.appendChild(name);
+          head.appendChild(tag);
+          head.appendChild(badges);
+
+          const stats = document.createElement("div");
+          stats.className = "lender-stats";
+          stats.innerHTML =
+            '<div><span class="lender-stat-label">Est. EMI</span><span class="lender-stat-val">' +
+            formatRs(ev.estimatedEmi) +
+            "/mo</span></div>" +
+            '<div><span class="lender-stat-label">Max Loan</span><span class="lender-stat-val">' +
+            formatRs(ev.maxLoanAmount) +
+            "</span></div>" +
+            '<div><span class="lender-stat-label">Rate</span><span class="lender-stat-val">' +
+            l.annualInterestRate +
+            "% p.a.</span></div>" +
+            '<div><span class="lender-stat-label">EMI Cap</span><span class="lender-stat-val">' +
+            Math.round(l.maxEmiRatio * 100) +
+            "%</span></div>";
+
+          const mini = document.createElement("div");
+          mini.className = "lender-rules-mini";
+          mini.textContent =
+            "Age " + l.minAge + "–" + l.maxAge +
+            " · Min " + formatRs(l.minIncome) +
+            " · Score " + l.minCreditScore + "+" +
+            " · " + l.minTenureMonths + "–" + l.maxTenureMonths + " mo";
+
+          const list = document.createElement("ul");
+          list.className = "lender-reason-list";
+          ev.reasons.forEach(function (txt) {
+            const li = document.createElement("li");
+            li.textContent = txt;
+            list.appendChild(li);
+          });
+
+          card.appendChild(head);
+          card.appendChild(stats);
+          card.appendChild(mini);
+          card.appendChild(list);
+          grid.appendChild(card);
+        });
+      }
+
+      // Feature 2: Configure slider bounds cleanly around user-entered loan amount.
+      function configureWhatIfSliders(input) {
+        const defaultMin = 10000;
+        const defaultMax = 2000000;
+        const sliderMin = input.loanAmount < defaultMin ? Math.max(1, Math.floor(input.loanAmount)) : defaultMin;
+        const sliderMax =
+          input.loanAmount > defaultMax
+            ? Math.ceil(input.loanAmount / 50000) * 50000
+            : defaultMax;
+
+        whatifLoanSlider.min = String(sliderMin);
+        whatifLoanSlider.max = String(sliderMax);
+        whatifLoanSlider.step = sliderMin < 1000 ? "1" : "1000";
+        whatifLoanSlider.value = String(input.loanAmount);
+        whatifLoanMin.textContent = formatRs(sliderMin);
+        whatifLoanMax.textContent = formatRs(sliderMax);
+
+        whatifTenureSlider.min = String(RULES.minTenureMonths);
+        whatifTenureSlider.max = String(RULES.maxTenureMonths);
+        whatifTenureSlider.value = String(input.tenure);
+        updateWhatIfReadout(input);
+      }
+
+      function updateWhatIfReadout(input) {
+        whatifLoanVal.textContent = formatRs(input.loanAmount);
+        const years = (input.tenure / 12).toFixed(1).replace(/\.0$/, "");
+        whatifTenureVal.textContent = input.tenure + " months (" + years + (years === "1" ? " yr" : " yrs") + ")";
+
+        const rawEmi = calculateEmi(input.loanAmount, RULES.annualInterestRate, input.tenure);
+        const totalPayable = rawEmi * input.tenure;
+        const totalInterest = Math.max(0, totalPayable - input.loanAmount);
+        whatifInterestNote.textContent =
+          "At " +
+          RULES.annualInterestRate +
+          "% p.a., estimated total interest: " +
+          formatRs(totalInterest) +
+          " (total repayment " +
+          formatRs(totalPayable) +
+          "). Longer tenure lowers EMI but raises total interest.";
+
+        const changed =
+          submittedInput &&
+          (input.loanAmount !== submittedInput.loanAmount || input.tenure !== submittedInput.tenure);
+        whatifResetBtn.classList.toggle("hidden", !changed);
+      }
+
       // Render Result Screen
-      function renderResult(input, res) {
+      function renderResult(input, res, shouldScroll) {
         // Banner
         const banner = document.getElementById("status-banner");
         banner.className = "status-banner status-" + res.statusKey;
@@ -1433,13 +2626,29 @@
           tipsList.appendChild(li);
         });
 
+        // Feature 1: Update 3 fictional lenders comparison
+        renderLenderComparison(input);
+
+        // Feature 2: Update live readout
+        updateWhatIfReadout(input);
+
+        // Save latest result for optional callback payload
+        lastResult = res;
+
         // Switch screens
-        formScreen.classList.add("hidden");
-        resultScreen.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (shouldScroll) {
+          formScreen.classList.add("hidden");
+          resultScreen.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }
 
       function showFormScreen() {
+        // Keep form amount & tenure synced with what-if adjustments
+        if (activeInput) {
+          document.getElementById("loanAmount").value = String(activeInput.loanAmount);
+          document.getElementById("tenure").value = String(activeInput.tenure);
+        }
         resultScreen.classList.add("hidden");
         formScreen.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1450,8 +2659,30 @@
         e.preventDefault();
         const data = validateForm();
         if (!data) return;
-        const result = evaluateEligibility(data);
-        renderResult(data, result);
+        submittedInput = Object.assign({}, data);
+        activeInput = Object.assign({}, data);
+        configureWhatIfSliders(activeInput);
+        const result = evaluateEligibility(activeInput);
+        renderResult(activeInput, result, true);
+      });
+
+      function onWhatIfChange() {
+        if (!activeInput) return;
+        activeInput.loanAmount = Number(whatifLoanSlider.value);
+        activeInput.tenure = Number(whatifTenureSlider.value);
+        const result = evaluateEligibility(activeInput);
+        renderResult(activeInput, result, false);
+      }
+
+      whatifLoanSlider.addEventListener("input", onWhatIfChange);
+      whatifTenureSlider.addEventListener("input", onWhatIfChange);
+
+      whatifResetBtn.addEventListener("click", function () {
+        if (!submittedInput) return;
+        activeInput = Object.assign({}, submittedInput);
+        configureWhatIfSliders(activeInput);
+        const result = evaluateEligibility(activeInput);
+        renderResult(activeInput, result, false);
       });
 
       resetBtn.addEventListener("click", function () {
@@ -1491,6 +2722,415 @@
 
       wireAccordion("rules-toggle-form", "rules-panel-form");
       wireAccordion("rules-toggle-result", "rules-panel-result");
+
+      // Feature 3: Optional demo callback form + n8n webhook handler
+      callbackToggle.addEventListener("click", function () {
+        const expanded = callbackToggle.getAttribute("aria-expanded") === "true";
+        callbackToggle.setAttribute("aria-expanded", String(!expanded));
+        callbackPanel.classList.toggle("open", !expanded);
+      });
+
+      function setCallbackError(id, message) {
+        const el = document.getElementById(id + "-error");
+        if (!el) return;
+        if (id === "cb-consent") {
+          cbConsentLabel.classList.toggle("invalid", Boolean(message));
+        } else {
+          const inp = document.getElementById(id);
+          if (inp) {
+            if (message) inp.setAttribute("aria-invalid", "true");
+            else inp.removeAttribute("aria-invalid");
+          }
+        }
+        el.textContent = message ? "! " + message : "";
+        el.classList.toggle("visible", Boolean(message));
+      }
+
+      function clearCallbackErrors() {
+        setCallbackError("cb-name", "");
+        setCallbackError("cb-contact", "");
+        setCallbackError("cb-consent", "");
+        setCallbackError("cb-webhook", "");
+      }
+
+      function isValidDummyContact(val) {
+        const digitsOnly = val.replace(/[\s\-+]/g, "");
+        const isPhone = /^\d{10,12}$/.test(digitsOnly);
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        return isPhone || isEmail;
+      }
+
+      function isAllowedWebhookUrl(urlStr) {
+        try {
+          const parsed = new URL(urlStr);
+          if (parsed.protocol === "https:") return true;
+          if (parsed.protocol === "http:" && (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")) {
+            return true;
+          }
+          return false;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showCallbackStatus(isOk, titleText, detailText, payloadObj) {
+        cbStatus.className = "cb-status " + (isOk ? "cb-status-ok" : "cb-status-err");
+        cbStatus.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = titleText;
+        const p = document.createElement("div");
+        p.style.marginTop = "4px";
+        p.textContent = detailText;
+        cbStatus.appendChild(strong);
+        cbStatus.appendChild(p);
+        if (payloadObj) {
+          const pre = document.createElement("pre");
+          pre.className = "payload-pre";
+          pre.textContent = JSON.stringify(payloadObj, null, 2);
+          cbStatus.appendChild(pre);
+        }
+        cbStatus.classList.remove("hidden");
+      }
+
+      cbNameInput.addEventListener("input", function () {
+        setCallbackError("cb-name", "");
+      });
+      cbContactInput.addEventListener("input", function () {
+        setCallbackError("cb-contact", "");
+      });
+      cbConsentInput.addEventListener("change", function () {
+        setCallbackError("cb-consent", "");
+      });
+      cbWebhookInput.addEventListener("input", function () {
+        setCallbackError("cb-webhook", "");
+      });
+
+      callbackForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearCallbackErrors();
+        cbStatus.classList.add("hidden");
+
+        const dummyName = cbNameInput.value.trim();
+        const dummyContact = cbContactInput.value.trim();
+        const slot = cbSlotSelect.value;
+        const consented = cbConsentInput.checked;
+        const webhookUrl = cbWebhookInput.value.trim() || DEFAULT_N8N_WEBHOOK_URL;
+
+        let valid = true;
+        if (!dummyName || dummyName.length < 2) {
+          setCallbackError("cb-name", "Please enter a dummy name or alias (at least 2 characters).");
+          valid = false;
+        }
+        if (!dummyContact || !isValidDummyContact(dummyContact)) {
+          setCallbackError("cb-contact", "Enter a 10-digit dummy phone number or a dummy email address.");
+          valid = false;
+        }
+        if (!consented) {
+          setCallbackError("cb-consent", "Please tick the consent box before submitting.");
+          valid = false;
+        }
+        if (webhookUrl && !isAllowedWebhookUrl(webhookUrl)) {
+          setCallbackError("cb-webhook", "Enter a valid https:// URL (or http://localhost for local n8n).");
+          valid = false;
+        }
+        if (!valid) return;
+
+        const eligibleLenders = activeInput
+          ? LENDERS.filter(function (l) {
+              const ev = evaluateLender(activeInput, l);
+              return ev.statusKey === "eligible" || ev.statusKey === "provisional";
+            }).map(function (l) {
+              return l.name;
+            })
+          : [];
+
+        const payload = {
+          source: "loan-eligibility-checker-portfolio-demo",
+          isDemoDummyData: true,
+          consentGiven: true,
+          submittedAt: new Date().toISOString(),
+          callback: {
+            dummyName: dummyName,
+            dummyContact: dummyContact,
+            preferredSlot: slot
+          },
+          estimateSummary: activeInput && lastResult
+            ? {
+                status: lastResult.statusTitle,
+                requestedLoanRs: activeInput.loanAmount,
+                tenureMonths: activeInput.tenure,
+                estimatedEmiRs: lastResult.estimatedEmi,
+                maxLoanAmountRs: lastResult.maxLoanAmount,
+                jobType: activeInput.jobType,
+                creditScoreProvided: activeInput.creditScore !== null,
+                qualifyingFictionalLenders: eligibleLenders
+              }
+            : null,
+          disclaimer: "Estimate only based on dummy sample rules — not a loan approval."
+        };
+
+        // Safe default: if no webhook URL is configured, simulate locally without any network call.
+        if (!webhookUrl) {
+          showCallbackStatus(
+            true,
+            "Demo Simulation Mode — Request Prepared (Not Sent)",
+            "No n8n webhook URL is configured, so no network request was made. Below is the exact JSON payload ready for an n8n Webhook node:",
+            payload
+          );
+          return;
+        }
+
+        cbSubmitBtn.disabled = true;
+        cbSubmitBtn.textContent = "Sending to n8n...";
+
+        fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (resp) {
+            if (!resp.ok) {
+              throw new Error("Webhook returned HTTP " + resp.status);
+            }
+            showCallbackStatus(
+              true,
+              "Sent to n8n Webhook (HTTP " + resp.status + ")",
+              "Your dummy callback payload was delivered to the configured webhook URL:",
+              payload
+            );
+          })
+          .catch(function (err) {
+            showCallbackStatus(
+              false,
+              "Could not reach webhook URL",
+              "Error: " + err.message + ". Check the URL, n8n workflow status, or CORS settings. Payload preview:",
+              payload
+            );
+          })
+          .finally(function () {
+            cbSubmitBtn.disabled = false;
+            cbSubmitBtn.textContent = "Send Demo Callback Request";
+          });
+      });
+      // Feature 4: Clearly labelled SAMPLE / DEMO DATA ONLY (not real user data).
+      const SAMPLE_DASHBOARD_DATA = {
+        totalChecks: 500,
+        avgRequestedLoan: 240000,
+        callbackOptInPct: 14,
+        outcomes: [
+          { label: "Eligible (Estimate)", count: 190, pct: 38, color: "#15803d" },
+          { label: "Eligible — Provisional", count: 120, pct: 24, color: "#d97706" },
+          { label: "Loan Too High (>50% EMI)", count: 100, pct: 20, color: "#ea580c" },
+          { label: "Not Eligible (Hard Rule)", count: 90, pct: 18, color: "#b91c1c" }
+        ],
+        failedReasons: [
+          { label: "EMI > 50% of Income", pct: 52, color: "#1d4ed8" },
+          { label: "Credit Score < 650", pct: 28, color: "#d97706" },
+          { label: "Income < Rs 20,000", pct: 12, color: "#64748b" },
+          { label: "Age Outside 21–60", pct: 8, color: "#94a3b8" }
+        ],
+        lenderMatchRates: [
+          { name: "Horizon Finance", rate: "14% p.a.", pct: 62, color: "#1d4ed8" },
+          { name: "Summit Bank", rate: "11.5% p.a.", pct: 34, color: "#0f766e" },
+          { name: "QuickStart NBFC", rate: "18% p.a.", pct: 76, color: "#7c3aed" }
+        ]
+      };
+
+      const tabBtnChecker = document.getElementById("tab-btn-checker");
+      const tabBtnDashboard = document.getElementById("tab-btn-dashboard");
+      const tabBtnAbout = document.getElementById("tab-btn-about");
+      const tabChecker = document.getElementById("tab-checker");
+      const tabDashboard = document.getElementById("tab-dashboard");
+      const tabAbout = document.getElementById("tab-about");
+
+      function switchTab(activeName) {
+        const tabs = [
+          { name: "checker", btn: tabBtnChecker, panel: tabChecker },
+          { name: "dashboard", btn: tabBtnDashboard, panel: tabDashboard },
+          { name: "about", btn: tabBtnAbout, panel: tabAbout }
+        ];
+        tabs.forEach(function (t) {
+          const isCurrent = t.name === activeName;
+          t.btn.setAttribute("aria-selected", String(isCurrent));
+          t.panel.classList.toggle("hidden", !isCurrent);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabBtnChecker.addEventListener("click", function () {
+        switchTab("checker");
+      });
+      tabBtnDashboard.addEventListener("click", function () {
+        switchTab("dashboard");
+      });
+      tabBtnAbout.addEventListener("click", function () {
+        switchTab("about");
+      });
+
+      function renderDashboard() {
+        const d = SAMPLE_DASHBOARD_DATA;
+        const qualifyingPct = d.outcomes[0].pct + d.outcomes[1].pct;
+
+        // KPI cards
+        const kpiWrap = document.getElementById("dash-kpis");
+        kpiWrap.innerHTML = "";
+        const kpis = [
+          { label: "Sample Checks Run", value: String(d.totalChecks) },
+          { label: "Eligible + Provisional", value: qualifyingPct + "%" },
+          { label: "Avg. Requested Loan", value: formatRs(d.avgRequestedLoan) },
+          { label: "Callback Opt-In", value: d.callbackOptInPct + "%" }
+        ];
+        kpis.forEach(function (k) {
+          const card = document.createElement("div");
+          card.className = "kpi-card";
+          card.innerHTML =
+            '<span class="sample-tag">Sample</span>' +
+            '<div class="kpi-label">' + k.label + "</div>" +
+            '<div class="kpi-value">' + k.value + "</div>";
+          kpiWrap.appendChild(card);
+        });
+
+        // Chart 1: SVG Donut Chart
+        const svgNS = "http://www.w3.org/2000/svg";
+        const donut = document.getElementById("chart-outcomes");
+        const legend = document.getElementById("chart-outcomes-legend");
+        donut.innerHTML = "";
+        legend.innerHTML = "";
+
+        const radius = 70;
+        const circ = 2 * Math.PI * radius;
+        let offset = 0;
+
+        d.outcomes.forEach(function (seg) {
+          const slice = (seg.pct / 100) * circ;
+          const circle = document.createElementNS(svgNS, "circle");
+          circle.setAttribute("cx", "100");
+          circle.setAttribute("cy", "100");
+          circle.setAttribute("r", String(radius));
+          circle.setAttribute("fill", "none");
+          circle.setAttribute("stroke", seg.color);
+          circle.setAttribute("stroke-width", "26");
+          circle.setAttribute("stroke-dasharray", slice.toFixed(2) + " " + circ.toFixed(2));
+          circle.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
+          circle.setAttribute("transform", "rotate(-90 100 100)");
+          donut.appendChild(circle);
+          offset += slice;
+
+          const li = document.createElement("li");
+          li.innerHTML =
+            '<span class="legend-left"><span class="legend-swatch" style="background:' + seg.color + '"></span>' +
+            seg.label + "</span>" +
+            '<span class="legend-val">' + seg.pct + "% (" + seg.count + ")</span>";
+          legend.appendChild(li);
+        });
+
+        const centerNum = document.createElementNS(svgNS, "text");
+        centerNum.setAttribute("x", "100");
+        centerNum.setAttribute("y", "97");
+        centerNum.setAttribute("text-anchor", "middle");
+        centerNum.setAttribute("font-size", "22");
+        centerNum.setAttribute("font-weight", "700");
+        centerNum.setAttribute("fill", "#0f172a");
+        centerNum.textContent = String(d.totalChecks);
+        donut.appendChild(centerNum);
+
+        const centerSub = document.createElementNS(svgNS, "text");
+        centerSub.setAttribute("x", "100");
+        centerSub.setAttribute("y", "116");
+        centerSub.setAttribute("text-anchor", "middle");
+        centerSub.setAttribute("font-size", "11");
+        centerSub.setAttribute("fill", "#475569");
+        centerSub.textContent = "sample checks";
+        donut.appendChild(centerSub);
+
+        // Chart 2: Horizontal Bars (Top Failed Rules)
+        const reasonsWrap = document.getElementById("chart-reasons");
+        reasonsWrap.innerHTML = "";
+        d.failedReasons.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "hbar-row";
+          row.innerHTML =
+            '<div class="hbar-label-row"><span>' + item.label + "</span><strong>" + item.pct + "%</strong></div>" +
+            '<div class="hbar-track"><div class="hbar-fill" style="width:' + item.pct + "%; background:" + item.color + '"></div></div>';
+          reasonsWrap.appendChild(row);
+        });
+
+        // Chart 3: SVG Vertical Bar Chart (Fictional Lender Match Rates)
+        const barSvg = document.getElementById("chart-lenders");
+        barSvg.innerHTML = "";
+        const chartTop = 26;
+        const chartHeight = 130;
+        const baseY = chartTop + chartHeight;
+
+        [0, 50, 100].forEach(function (tick) {
+          const y = baseY - (tick / 100) * chartHeight;
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", "40");
+          line.setAttribute("x2", "400");
+          line.setAttribute("y1", String(y));
+          line.setAttribute("y2", String(y));
+          line.setAttribute("stroke", "#e2e8f0");
+          line.setAttribute("stroke-width", "1");
+          barSvg.appendChild(line);
+
+          const lbl = document.createElementNS(svgNS, "text");
+          lbl.setAttribute("x", "32");
+          lbl.setAttribute("y", String(y + 4));
+          lbl.setAttribute("text-anchor", "end");
+          lbl.setAttribute("font-size", "11");
+          lbl.setAttribute("fill", "#64748b");
+          lbl.textContent = tick + "%";
+          barSvg.appendChild(lbl);
+        });
+
+        d.lenderMatchRates.forEach(function (l, idx) {
+          const barW = 72;
+          const gap = 36;
+          const x = 66 + idx * (barW + gap);
+          const h = (l.pct / 100) * chartHeight;
+          const y = baseY - h;
+
+          const rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", String(x));
+          rect.setAttribute("y", String(y));
+          rect.setAttribute("width", String(barW));
+          rect.setAttribute("height", String(h));
+          rect.setAttribute("rx", "6");
+          rect.setAttribute("fill", l.color);
+          barSvg.appendChild(rect);
+
+          const valTxt = document.createElementNS(svgNS, "text");
+          valTxt.setAttribute("x", String(x + barW / 2));
+          valTxt.setAttribute("y", String(y - 6));
+          valTxt.setAttribute("text-anchor", "middle");
+          valTxt.setAttribute("font-size", "12.5");
+          valTxt.setAttribute("font-weight", "700");
+          valTxt.setAttribute("fill", "#0f172a");
+          valTxt.textContent = l.pct + "%";
+          barSvg.appendChild(valTxt);
+
+          const nameTxt = document.createElementNS(svgNS, "text");
+          nameTxt.setAttribute("x", String(x + barW / 2));
+          nameTxt.setAttribute("y", String(baseY + 18));
+          nameTxt.setAttribute("text-anchor", "middle");
+          nameTxt.setAttribute("font-size", "11.5");
+          nameTxt.setAttribute("font-weight", "600");
+          nameTxt.setAttribute("fill", "#0f172a");
+          nameTxt.textContent = l.name;
+          barSvg.appendChild(nameTxt);
+
+          const rateTxt = document.createElementNS(svgNS, "text");
+          rateTxt.setAttribute("x", String(x + barW / 2));
+          rateTxt.setAttribute("y", String(baseY + 33));
+          rateTxt.setAttribute("text-anchor", "middle");
+          rateTxt.setAttribute("font-size", "10.5");
+          rateTxt.setAttribute("fill", "#64748b");
+          rateTxt.textContent = l.rate;
+          barSvg.appendChild(rateTxt);
+        });
+      }
+
+      renderDashboard();
     })();
   </script>
 </body>
